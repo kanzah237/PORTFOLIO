@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kanzah Sajjad — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rose:    #F9D5E5;
+    --rose-mid:#F0A8C4;
+    --rose-dk: #C4618A;
+    --lavender:#E8E0F5;
+    --lav-mid: #C9B8E8;
+    --lav-dk:  #7B5EA7;
+    --mint:    #D4EDE4;
+    --mint-mid:#9FD1BC;
+    --mint-dk: #3A8A6A;
+    --peach:   #FDDEC8;
+    --peach-mid:#F5B897;
+    --peach-dk:#C06A35;
+    --sky:     #D6EDFB;
+    --sky-mid: #9FD0F0;
+    --sky-dk:  #3A7FB5;
+    --cream:   #FDF8F3;
+    --text:    #2C2A2E;
+    --text-muted: #6B6070;
+    --white:   #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,248,243,0.85);
+    backdrop-filter: blur(12px);
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--rose-mid);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; color: var(--rose-dk);
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 2px; background: var(--rose-mid);
+    transform: scaleX(0); transition: transform 0.2s; border-radius: 2px;
+  }
+  .nav-links a:hover { color: var(--rose-dk); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* SECTIONS */
+  section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding-top: 8rem;
+    max-width: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    width: 100%;
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(60px); opacity: 0.45; pointer-events: none;
+  }
+  .blob-1 { width: 400px; height: 400px; background: var(--rose); top: 10%; left: -80px; }
+  .blob-2 { width: 300px; height: 300px; background: var(--lavender); top: 40%; right: -60px; }
+  .blob-3 { width: 250px; height: 250px; background: var(--mint); bottom: 5%; left: 30%; }
+
+  .hero-text { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--rose); color: var(--rose-dk);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 1px;
+    padding: 0.35rem 0.85rem; border-radius: 999px;
+    margin-bottom: 1.2rem; text-transform: uppercase;
+  }
+  h1.hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.1; color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  h1.hero-name span { color: var(--rose-dk); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem; color: var(--text-muted);
+    margin-bottom: 1.8rem; line-height: 1.6; max-width: 440px;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.6rem; border-radius: 999px;
+    font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--rose-dk); color: white;
+    box-shadow: 0 4px 16px rgba(196,97,138,0.3);
+  }
+  .btn-primary:hover { box-shadow: 0 8px 24px rgba(196,97,138,0.4); }
+  .btn-secondary {
+    background: var(--white); color: var(--text);
+    border: 1.5px solid var(--rose-mid);
+  }
+  .btn-secondary:hover { background: var(--rose); }
+
+  /* floating card */
+  .hero-card-wrap { position: relative; z-index: 2; }
+  .hero-card {
+    background: white; border-radius: 24px;
+    padding: 2rem; box-shadow: 0 8px 40px rgba(196,97,138,0.12);
+    border: 1px solid var(--rose);
+    position: relative;
+  }
+  .hero-card::before {
+    content: '✦'; position: absolute; top: -12px; right: 24px;
+    font-size: 1.5rem; color: var(--rose-mid);
+  }
+  .card-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; color: var(--rose-dk);
+    margin-bottom: 1rem;
+  }
+  .card-name { font-weight: 600; font-size: 1.1rem; margin-bottom: 0.25rem; }
+  .card-title { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+  .card-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+  .chip {
+    padding: 0.3rem 0.75rem; border-radius: 999px;
+    font-size: 0.78rem; font-weight: 500;
+  }
+  .chip-rose    { background: var(--rose);     color: var(--rose-dk); }
+  .chip-lav     { background: var(--lavender); color: var(--lav-dk); }
+  .chip-mint    { background: var(--mint);     color: var(--mint-dk); }
+  .chip-peach   { background: var(--peach);    color: var(--peach-dk); }
+  .chip-sky     { background: var(--sky);      color: var(--sky-dk); }
+  .card-stat-row { display: flex; gap: 1rem; }
+  .card-stat { text-align: center; flex: 1; }
+  .card-stat-num { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--rose-dk); }
+  .card-stat-label { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* SECTION TITLES */
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--rose-dk);
+    margin-bottom: 0.75rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: var(--rose-mid); border-radius: 2px; }
+  h2.section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.15; margin-bottom: 1rem;
+  }
+  .section-desc { color: var(--text-muted); font-size: 1rem; max-width: 540px; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* ABOUT */
+  #about .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; font-size: 1rem; }
+  .fun-facts { margin-top: 2rem; }
+  .fun-facts h3 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+  .fact-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.75rem 0; border-bottom: 1px solid var(--rose);
+  }
+  .fact-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--rose); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .fact-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+
+  .about-right { display: flex; flex-direction: column; gap: 1.5rem; }
+  .info-card {
+    background: white; border-radius: 16px;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--lavender);
+  }
+  .info-card h4 { font-size: 0.8rem; font-weight: 600; color: var(--lav-dk); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .info-row { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.9rem; border-bottom: 1px solid var(--lavender); }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--text-muted); }
+  .info-val { font-weight: 500; }
+
+  /* HOBBIES */
+  .hobby-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  .hobby-card {
+    background: white; border-radius: 16px; padding: 1.5rem;
+    border: 1px solid var(--peach); text-align: center;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+  .hobby-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(240,152,75,0.15); }
+  .hobby-icon { font-size: 2.2rem; margin-bottom: 0.75rem; display: block; }
+  .hobby-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
+  .hobby-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* SKILLS */
+  #skills { background: white; max-width: 100%; border-top: 1px solid var(--lavender); border-bottom: 1px solid var(--lavender); }
+  #skills .inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+  .skills-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; }
+  .skill-group {
+    background: var(--cream); border-radius: 16px; padding: 1.5rem;
+    border: 1px solid var(--lav-mid);
+  }
+  .skill-group h3 { font-size: 0.85rem; font-weight: 600; color: var(--lav-dk); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; }
+  .proj-card {
+    background: white; border-radius: 20px; padding: 1.75rem;
+    border: 1px solid var(--mint-mid);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .proj-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(58,138,106,0.1); }
+  .proj-tag {
+    display: inline-block; font-size: 0.73rem; font-weight: 600;
+    padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.85rem;
+    background: var(--mint); color: var(--mint-dk);
+  }
+  .proj-card h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .proj-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+  .proj-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .proj-chip {
+    font-size: 0.73rem; padding: 0.2rem 0.55rem; border-radius: 6px;
+    background: var(--sky); color: var(--sky-dk); font-weight: 500;
+  }
+
+  /* GOALS */
+  .goals-wrap {
+    background: white; border-radius: 24px; padding: 2.5rem;
+    border: 1px solid var(--peach);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .goal-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .goal-num {
+    font-family: 'DM Serif Display', serif; font-size: 2rem;
+    color: var(--peach-mid); line-height: 1; flex-shrink: 0; min-width: 2rem;
+  }
+  .goal-text h4 { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; }
+  .goal-text p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* CONTACT */
+  #contact { text-align: center; }
+  .contact-card {
+    background: white; border-radius: 24px; padding: 3rem;
+    border: 1px solid var(--rose);
+    display: inline-block; max-width: 560px; width: 100%;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.65rem 1.25rem; border-radius: 999px;
+    font-size: 0.88rem; font-weight: 500; text-decoration: none;
+    transition: transform 0.2s;
+  }
+  .contact-link:hover { transform: translateY(-2px); }
+  .contact-link.email { background: var(--rose); color: var(--rose-dk); }
+  .contact-link.linkedin { background: var(--sky); color: var(--sky-dk); }
+  .contact-link.github { background: var(--lavender); color: var(--lav-dk); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 0.82rem; color: var(--text-muted);
+    border-top: 1px solid var(--rose);
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* CURSOR SPARKLE */
+  .sparkle {
+    position: fixed; pointer-events: none; z-index: 9999;
+    width: 10px; height: 10px; border-radius: 50%;
+    animation: sparkle-anim 0.6s ease forwards;
+  }
+  @keyframes sparkle-anim {
+    0%   { transform: scale(1); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .hobby-grid { grid-template-columns: repeat(2,1fr); }
+    .goals-wrap { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">kanzah ✿</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="blob-1 hero-blob"></div>
+  <div class="blob-2 hero-blob"></div>
+  <div class="blob-3 hero-blob"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">CS Student · AI Enthusiast</div>
+      <h1 class="hero-name">Hi, I'm <span>Kanzah</span> 🌸</h1>
+      <p class="hero-sub">Chill yet chaotic, always fun to be around — building intelligent things at FAST NUCES, one algorithm at a time.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">See my work ↓</a>
+        <a href="#contact" class="btn btn-secondary">Say hello ✉</a>
+      </div>
+    </div>
+    <div class="hero-card-wrap">
+      <div class="hero-card">
+        <div class="card-avatar">KS</div>
+        <div class="card-name">Kanzah Sajjad</div>
+        <div class="card-title">BSc Computer Science · FAST NUCES · Faisalabad</div>
+        <div class="card-chips">
+          <span class="chip chip-rose">C / C++</span>
+          <span class="chip chip-lav">Python</span>
+          <span class="chip chip-mint">AI & ML</span>
+          <span class="chip chip-sky">SQL</span>
+          <span class="chip chip-peach">Assembly</span>
+        </div>
+        <div class="card-stat-row">
+          <div class="card-stat"><div class="card-stat-num">5+</div><div class="card-stat-label">Projects</div></div>
+          <div class="card-stat"><div class="card-stat-num">2024</div><div class="card-stat-label">Started</div></div>
+          <div class="card-stat"><div class="card-stat-num">AI</div><div class="card-stat-label">Specialisation</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">About Me</div>
+  <h2 class="section-title">The person behind the code</h2>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>I'm Kanzah — a CS student at FAST NUCES specialising in Artificial Intelligence. The kind of person who can be completely chill one moment and chaotically deep in a debugging rabbit hole the next. People tend to enjoy having me around, which probably says something good.</p>
+      <p>When I'm not arguing with compilers or building AI agents, you'll find me cooking up something new in the kitchen, painting, or knee-deep in a DIY project that started as "a quick idea."</p>
+      <div class="fun-facts">
+        <h3>A few things about me ✨</h3>
+        <div class="fact-item"><div class="fact-icon">🍳</div><div class="fact-text">I love experimenting in the kitchen — new recipes, weird combinations, all of it.</div></div>
+        <div class="fact-item"><div class="fact-icon">🎨</div><div class="fact-text">I paint sometimes. It's chaotic but that's kind of the point.</div></div>
+        <div class="fact-item"><div class="fact-icon">🔧</div><div class="fact-text">DIY projects are my love language. If it can be built by hand, I want to try.</div></div>
+        <div class="fact-item"><div class="fact-icon">🌸</div><div class="fact-text">I bake, too. Therapy in oven form, honestly.</div></div>
+        <div class="fact-item"><div class="fact-icon">🤖</div><div class="fact-text">I built a Wumpus World AI agent and felt like a genius for a whole week.</div></div>
+      </div>
+    </div>
+    <div class="about-right fade-up">
+      <div class="info-card">
+        <h4>Quick Info</h4>
+        <div class="info-row"><span class="info-label">Location</span><span class="info-val">Faisalabad, Pakistan</span></div>
+        <div class="info-row"><span class="info-label">Degree</span><span class="info-val">BSc Computer Science</span></div>
+        <div class="info-row"><span class="info-label">University</span><span class="info-val">FAST NUCES</span></div>
+        <div class="info-row"><span class="info-label">Specialisation</span><span class="info-val">Artificial Intelligence</span></div>
+        <div class="info-row"><span class="info-label">Status</span><span class="info-val" style="color:var(--mint-dk)">● Currently studying</span></div>
+      </div>
+      <div class="info-card">
+        <h4>Hobbies</h4>
+        <div class="hobby-grid" style="grid-template-columns:1fr 1fr; gap:0.75rem; margin-top:0.25rem;">
+          <div class="hobby-card" style="padding:1rem;">
+            <span class="hobby-icon">🍳</span>
+            <div class="hobby-name">Cooking</div>
+          </div>
+          <div class="hobby-card" style="padding:1rem;">
+            <span class="hobby-icon">🧁</span>
+            <div class="hobby-name">Baking</div>
+          </div>
+          <div class="hobby-card" style="padding:1rem;">
+            <span class="hobby-icon">🎨</span>
+            <div class="hobby-name">Painting</div>
+          </div>
+          <div class="hobby-card" style="padding:1rem;">
+            <span class="hobby-icon">🔨</span>
+            <div class="hobby-name">DIYs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div id="skills">
+  <div class="inner">
+    <div class="section-eyebrow">Skills</div>
+    <h2 class="section-title">What I work with</h2>
+    <p class="section-desc">Languages, tools, and concepts I've picked up through coursework, projects, and sheer stubbornness.</p>
+    <div class="skills-grid fade-up">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="skill-tags">
+          <span class="chip chip-rose">C</span>
+          <span class="chip chip-rose">C++</span>
+          <span class="chip chip-lav">Python</span>
+          <span class="chip chip-mint">SQL</span>
+          <span class="chip chip-sky">x86 Assembly</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Concepts</h3>
+        <div class="skill-tags">
+          <span class="chip chip-peach">OOP</span>
+          <span class="chip chip-peach">Data Structures & Algorithms</span>
+          <span class="chip chip-peach">Artificial Intelligence</span>
+          <span class="chip chip-peach">Database Design</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools & Environments</h3>
+        <div class="skill-tags">
+          <span class="chip chip-mint">Git & GitHub</span>
+          <span class="chip chip-mint">Linux</span>
+          <span class="chip chip-mint">Oracle DB</span>
+          <span class="chip chip-mint">DOSBox</span>
+          <span class="chip chip-mint">VS Code</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>AI & Algorithms</h3>
+        <div class="skill-tags">
+          <span class="chip chip-lav">BFS / DFS</span>
+          <span class="chip chip-lav">A* Search</span>
+          <span class="chip chip-lav">Logical Inference</span>
+          <span class="chip chip-lav">Backtracking</span>
+          <span class="chip chip-lav">Constraint Propagation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow">Projects</div>
+  <h2 class="section-title">Things I've built</h2>
+  <p class="section-desc">From intelligent agents to arcade games — a bit chaotic, like me.</p>
+  <div class="projects-grid">
+    <div class="proj-card fade-up">
+      <div class="proj-tag">AI Project</div>
+      <h3>Pathfinding Agent</h3>
+      <p>Built an intelligent agent using BFS, DFS, and A* search algorithms to navigate grid-based environments. Compared algorithm performance in terms of optimality and computational efficiency.</p>
+      <div class="proj-chips">
+        <span class="proj-chip">Python</span>
+        <span class="proj-chip">BFS</span>
+        <span class="proj-chip">DFS</span>
+        <span class="proj-chip">A*</span>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-tag">AI Project</div>
+      <h3>Wumpus World — AI Agent</h3>
+      <p>Developed a Wumpus World simulation with an autonomous agent leveraging logical inference and knowledge representation to navigate uncertain environments and retrieve gold.</p>
+      <div class="proj-chips">
+        <span class="proj-chip">Python</span>
+        <span class="proj-chip">Logic</span>
+        <span class="proj-chip">Knowledge Repr.</span>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-tag">Algorithms</div>
+      <h3>Sudoku Solver</h3>
+      <p>Implemented a Sudoku solver using backtracking and constraint propagation, deployed with an interactive interface for real-time puzzle input and solution display.</p>
+      <div class="proj-chips">
+        <span class="proj-chip">Python</span>
+        <span class="proj-chip">Backtracking</span>
+        <span class="proj-chip">Constraint Propagation</span>
+      </div>
+    </div>
+    <div class="proj-card fade-up">
+      <div class="proj-tag">Assembly</div>
+      <h3>Block Breaker Game</h3>
+      <p>Engineered a fully playable arcade game in x86 Assembly using DOSBox — managing low-level graphics, collision detection, and game loop at the hardware level.</p>
+      <div class="proj-chips">
+        <span class="proj-chip">x86 Assembly</span>
+        <span class="proj-chip">DOSBox</span>
+        <span class="proj-chip">Low-level</span>
+      </div>
+    </div>
+    <div class="proj-card fade-up" style="grid-column: span 2;">
+      <div class="proj-tag">C/C++</div>
+      <h3>Bomberman Game</h3>
+      <p>Recreated the classic Bomberman with player movement, bomb mechanics, and basic enemy AI entirely in C/C++.</p>
+      <div class="proj-chips">
+        <span class="proj-chip">C++</span>
+        <span class="proj-chip">Game Logic</span>
+        <span class="proj-chip">Enemy AI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+<section id="goals">
+  <div class="section-eyebrow">Goals & Aspirations</div>
+  <h2 class="section-title">Where I'm headed ✦</h2>
+  <p class="section-desc">Not chasing titles — chasing actual understanding and impact.</p>
+  <div class="goals-wrap fade-up">
+    <div class="goal-item">
+      <div class="goal-num">01</div>
+      <div class="goal-text">
+        <h4>Actually get good at my work</h4>
+        <p>Not just passing exams — genuinely understanding the craft, the theory, and why things work the way they do.</p>
+      </div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">02</div>
+      <div class="goal-text">
+        <h4>Implement my degree in the real world</h4>
+        <p>Take everything from the classroom and actually apply it to things that matter — real systems, real problems.</p>
+      </div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">03</div>
+      <div class="goal-text">
+        <h4>Go deep in AI</h4>
+        <p>Specialising in AI isn't just a track — it's the thing I actually want to build a career around and explore seriously.</p>
+      </div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-num">04</div>
+      <div class="goal-text">
+        <h4>Keep being chaotically curious</h4>
+        <p>Try things, break things, learn things. Whether it's a new recipe or a new algorithm — stay curious.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow">Contact</div>
+  <h2 class="section-title">Let's connect 🌷</h2>
+  <div class="contact-card fade-up">
+    <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.7;">Whether you want to collaborate, chat about AI, or just say hi — I'm always happy to hear from people. Find me on any of these:</p>
+    <div class="contact-links">
+      <a href="mailto:ksajjad.wc@gmail.com" class="contact-link email">✉ Email me</a>
+      <a href="https://www.linkedin.com/in/kanzah-sajjad-328a85403" target="_blank" class="contact-link linkedin">💼 LinkedIn</a>
+      <a href="https://github.com/kanzah237" target="_blank" class="contact-link github">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  made with ♡ by kanzah sajjad · faisalabad, pakistan · 2026
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Cursor sparkles
+  const colors = ['#F9D5E5','#E8E0F5','#D4EDE4','#FDDEC8','#D6EDFB'];
+  document.addEventListener('click', (e) => {
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = (e.clientX + (Math.random()-0.5)*30) + 'px';
+      s.style.top  = (e.clientY + (Math.random()-0.5)*30) + 'px';
+      s.style.background = colors[Math.floor(Math.random()*colors.length)];
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 700);
+    }
+  });
+
+  // Smooth chip hover tilt
+  document.querySelectorAll('.proj-card, .hobby-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width  - 0.5;
+      const y = (e.clientY - r.top)  / r.height - 0.5;
+      card.style.transform = `translateY(-4px) rotateX(${-y*4}deg) rotateY(${x*4}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+</script>
+</body>
+</html>
